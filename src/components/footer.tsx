@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { LanguageToggle } from "@/components/language-toggle";
-import { brand, socialLinks } from "@/lib/content";
+import { brand, company, socialLinks } from "@/lib/content";
 
 export function Footer() {
   const t = useTranslations("Footer");
@@ -45,6 +45,14 @@ export function Footer() {
             <LanguageToggle />
           </div>
         </div>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-6 pb-10">
+        <ul className="flex flex-col gap-x-8 gap-y-1.5 border-t border-hairline pt-6 text-xs text-fg-muted sm:flex-row sm:flex-wrap">
+          <li>{company.legalName}</li>
+          <li>CNPJ {company.cnpj}</li>
+          <li>{t("location")}</li>
+        </ul>
       </div>
     </footer>
   );

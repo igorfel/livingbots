@@ -30,6 +30,12 @@ import charLethriel from "@/assets/arcanes/chars/lethriel-forest-guardian.png";
 import charBoron from "@/assets/arcanes/chars/boron.png";
 import charMinotaur from "@/assets/arcanes/chars/minotaur-boss.png";
 
+/** The registered company behind the studio. Same in every language. */
+export const company = {
+  legalName: "I F D DA SILVA DESENVOLVIMENTO DE SOFTWARE",
+  cnpj: "47.802.870/0001-48",
+} as const;
+
 export const brand = { botHead };
 
 export const arcanes = {
