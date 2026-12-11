@@ -152,6 +152,10 @@
     "heading": "Web game experiments",
     "intro": "Smaller ideas built for the browser: prototypes, technical demos and games still finding their shape. Each one is honestly labeled with where it stands.",
     "items": {
+      "eden-protocol": {
+        "status": "Vertical slice",
+        "blurb": "A hand-inked idle space game: build up a planetary colony, research automation, send out mining and transport drones, then settle a second world and zoom out to the whole solar system. The colony keeps working while you're away. In English and Portuguese."
+      },
       "brinewake": {
         "status": "Playable, in development",
         "blurb": "A 3D naval MMO-RPG: sail five seas, sink sea monsters and rival captains, run harbor quests and work your way up from a 2-gun cutter to a 20-gun man-o'-war. Solo today, built for multiplayer."

@@ -121,6 +121,13 @@ export const arcanesCharacters = [
  */
 export const games = [
   {
+    id: "eden-protocol",
+    name: "Eden Protocol",
+    playHref: "https://eden-protocol.vercel.app/",
+    stack: ["Three.js", "TypeScript", "Vite"],
+    featured: true,
+  },
+  {
     id: "brinewake",
     name: "Brinewake",
     playHref: "https://brinewake-online.vercel.app/",
@@ -146,7 +153,7 @@ export const games = [
     name: "Idle Forge",
     playHref: "https://www.idleforge.com.br/",
     stack: ["Next.js", "Supabase", "Zustand"],
-    featured: true,
+    featured: false,
   },
   {
     id: "shooting-stars",

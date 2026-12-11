@@ -152,6 +152,10 @@
     "heading": "Experimentos de jogos web",
     "intro": "Ideias menores feitas para o navegador: protótipos, demos técnicas e jogos ainda encontrando sua forma. Cada um com uma etiqueta honesta sobre onde realmente está.",
     "items": {
+      "eden-protocol": {
+        "status": "Fatia vertical",
+        "blurb": "Jogo idle espacial com traço de nanquim: construa uma colônia planetária, pesquise automação, mande drones de mineração e transporte, colonize um segundo planeta e afaste a câmera até ver o sistema solar inteiro. A colônia continua trabalhando enquanto você está fora. Em inglês e português."
+      },
       "brinewake": {
         "status": "Jogável, em desenvolvimento",
         "blurb": "MMO-RPG naval em 3D: navegue por cinco mares, afunde monstros marinhos e capitães rivais, cumpra missões nos portos e evolua de um cúter de 2 canhões até uma nau de guerra de 20. Solo por enquanto, feito para multiplayer."

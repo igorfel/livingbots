@@ -1,4 +1,5 @@
 export type GameId =
+  | "eden-protocol"
   | "brinewake"
   | "shooting-stars"
   | "shooting-stars-3d"
@@ -298,6 +299,54 @@ function drawShip(ctx: CanvasRenderingContext2D, cx: number, cy: number, t: numb
   ctx.restore();
 }
 
+/** A home colony dome on its planet, a drone ferrying cargo to a second world. */
+function drawColony(ctx: CanvasRenderingContext2D, cx: number, cy: number, t: number) {
+  const px = cx - 5;
+  const py = cy + 5;
+  const r = 9;
+  const tx = cx + 11;
+  const ty = cy - 9;
+
+  // The supply route, arcing from the dome to the second planet.
+  const sx = px + 2;
+  const sy = py - r - 3;
+  const qx = cx + 6;
+  const qy = cy - 16;
+  ctx.strokeStyle = "rgba(61,214,255,0.4)";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([2, 3]);
+  ctx.beginPath();
+  ctx.moveTo(sx, sy);
+  ctx.quadraticCurveTo(qx, qy, tx - 3, ty);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = WORKER_COLOR;
+  ctx.beginPath();
+  ctx.arc(px, py, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(232,236,241,0.85)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(px + 2, py - r + 0.5, 3.5, Math.PI, 0);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(232,236,241,0.45)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(tx, ty, 3, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // The drone rides the route out and back.
+  const phase = (t * 0.45) % 1;
+  const u = phase < 0.5 ? phase * 2 : 2 - phase * 2;
+  const dx = (1 - u) ** 2 * sx + 2 * (1 - u) * u * qx + u ** 2 * (tx - 3);
+  const dy = (1 - u) ** 2 * sy + 2 * (1 - u) * u * qy + u ** 2 * ty;
+  ctx.fillStyle = FOREMAN_COLOR;
+  ctx.fillRect(dx - 1.5, dy - 1.5, 3, 3);
+}
+
 /** Each game's Canvas glyph — shared by the arena targets and the card vignettes. */
 export function drawGameGlyph(
   ctx: CanvasRenderingContext2D,
@@ -307,6 +356,8 @@ export function drawGameGlyph(
   t: number,
 ) {
   switch (id) {
+    case "eden-protocol":
+      return drawColony(ctx, x, y, t);
     case "brinewake":
       return drawShip(ctx, x, y, t);
     case "shooting-stars":
