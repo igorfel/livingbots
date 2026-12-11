@@ -114,8 +114,8 @@ export function ScreenshotGallery({ items, labels }: ScreenshotGalleryProps) {
             </div>
             <figcaption className="flex flex-wrap items-center justify-between gap-3 text-sm">
               <span className="text-fg">{current.caption}</span>
-              <span className="flex items-center gap-2">
-                <span className="mr-2 font-mono text-xs text-fg-muted">
+              <span className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start">
+                <span className="mr-auto font-mono text-xs text-fg-muted sm:mr-2">
                   {labels.count
                     .replace("{current}", String(index + 1))
                     .replace("{total}", String(items.length))}
@@ -152,7 +152,7 @@ function LightboxButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid h-10 w-10 place-items-center rounded-md border border-fg/20 bg-ink/70 text-fg transition-colors hover:border-arcane hover:text-arcane"
+      className="grid size-12 place-items-center rounded-md border border-fg/20 bg-ink/70 text-fg transition-colors hover:border-arcane hover:text-arcane active:border-arcane active:text-arcane sm:size-10"
     >
       <span aria-hidden="true">{children}</span>
     </button>

@@ -34,9 +34,10 @@ export function ArcanesWorld() {
         {t("heading")}
       </SectionHeading>
 
-      <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+      {/* Phones: swipeable story rail with the next plate peeking in. */}
+      <ol className="-mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
         {chapters.map((chapter, i) => (
-          <li key={chapter.text} className="flex flex-col gap-5">
+          <li key={chapter.text} className="flex w-[84%] shrink-0 snap-start flex-col gap-4 md:w-auto md:gap-5">
             <figure>
               <div className="overflow-hidden rounded-lg border border-parchment/15 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
                 <Image
@@ -65,14 +66,14 @@ export function ArcanesWorld() {
       </ol>
 
       {/* Characters */}
-      <h3 className="mt-24 font-pixel text-sm uppercase tracking-[0.2em] text-arcane">
+      <h3 className="mt-16 font-pixel text-sm uppercase tracking-[0.2em] text-arcane md:mt-24">
         {t("charactersHeading")}
       </h3>
-      <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <ul className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-4">
         {arcanesCharacters.map((c) => (
           <li
             key={c.id}
-            className="arcane-frame flex flex-col rounded-xl bg-ink/50 p-5"
+            className="arcane-frame flex flex-col rounded-xl bg-ink/50 p-4 sm:p-5"
           >
             <div className="relative flex h-32 items-end justify-center sm:h-40">
               <div
@@ -97,7 +98,7 @@ export function ArcanesWorld() {
       </ul>
 
       {/* Closing CTA, framed by the key art */}
-      <div className="relative isolate mt-24 overflow-hidden rounded-2xl arcane-frame">
+      <div className="relative isolate mt-16 overflow-hidden rounded-2xl arcane-frame md:mt-24">
         <Image
           src={arcanes.keyArt}
           alt=""
@@ -110,17 +111,17 @@ export function ArcanesWorld() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/75 to-ink/20 md:bg-gradient-to-l md:from-ink md:via-ink/85 md:to-transparent"
         />
-        <div className="flex min-h-[22rem] flex-col justify-end p-7 sm:p-10 md:ml-auto md:max-w-md md:justify-center">
+        <div className="flex min-h-[22rem] flex-col justify-end p-6 sm:p-10 md:ml-auto md:max-w-md md:justify-center">
           <h3 className="text-balance font-display text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
             {t("ctaHeading")}
           </h3>
           <p className="mt-3 text-fg/80">{t("ctaCopy")}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href={arcanes.playHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-arcane inline-flex items-center gap-2 rounded-md px-5 py-3 font-pixel text-base font-bold uppercase tracking-wide"
+              className="btn-arcane mr-1 inline-flex min-h-14 items-center justify-center gap-2 rounded-md px-5 font-pixel text-base font-bold uppercase tracking-wide sm:mr-0 sm:min-h-0 sm:justify-start sm:py-3"
             >
               ▶ {tHero("ctaPlay")}
             </a>
@@ -128,7 +129,7 @@ export function ArcanesWorld() {
               href={arcanes.discordHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-fg underline-offset-4 hover:text-arcane hover:underline"
+              className="inline-flex min-h-12 items-center justify-center gap-2 text-sm font-medium text-fg underline-offset-4 hover:text-arcane hover:underline active:text-arcane sm:min-h-0 sm:justify-start"
             >
               {t("community")} <ExternalArrow />
             </a>

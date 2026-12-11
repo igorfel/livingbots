@@ -11,11 +11,11 @@ export function Web() {
       <SectionHeading label={t("label")}>{t("heading")}</SectionHeading>
       <p className="mt-3 max-w-2xl text-fg-muted">{t("intro")}</p>
 
-      <ul className="mt-10 grid gap-6 lg:grid-cols-5">
+      <ul className="mt-8 grid gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-5">
         {webProjects.map((project) => (
           <li
             key={project.id}
-            className={`flex flex-col gap-4 rounded-2xl border border-hairline bg-panel p-6 ${
+            className={`flex flex-col gap-4 rounded-2xl border border-hairline bg-panel p-5 sm:p-6 ${
               project.id === "acai-joca" ? "lg:col-span-3" : "lg:col-span-2"
             }`}
           >

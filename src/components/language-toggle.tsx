@@ -22,7 +22,7 @@ export function LanguageToggle() {
           type="button"
           onClick={() => router.replace(pathname, { locale: loc })}
           aria-current={locale === loc ? "true" : undefined}
-          className={`rounded-full px-2 py-1 uppercase transition-colors ${
+          className={`grid min-h-11 min-w-12 place-items-center rounded-full px-3 uppercase transition-colors sm:min-h-0 sm:min-w-0 sm:px-2 sm:py-1 ${
             locale === loc
               ? "bg-worker text-ink"
               : "text-fg-muted hover:text-fg"

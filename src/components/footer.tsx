@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-hairline bg-panel/40">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 sm:flex-row sm:items-start sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 sm:flex-row sm:items-start sm:justify-between sm:py-12">
         <div className="flex items-center gap-4">
           <Image
             src={brand.botHead}
@@ -23,25 +23,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:items-end">
+        <div className="flex flex-col gap-2 sm:items-end sm:gap-3">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
             {t("follow")}
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <ul className="-mx-2 flex flex-wrap text-sm sm:mx-0 sm:gap-x-5">
             {socialLinks.map((link) => (
               <li key={link.id}>
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
+                  className="inline-flex min-h-11 items-center px-2 text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline active:text-fg sm:px-0"
                 >
                   {t(`socials.${link.id}`)}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="mt-2">
+          <div className="mt-2 w-fit">
             <LanguageToggle />
           </div>
         </div>

@@ -38,12 +38,13 @@ export function NavCompanion() {
       const target = active
         ? document.querySelector<HTMLElement>(`[data-nav-item="${active}"]`)
         : null;
-      if (!nav || !target) {
+      const targetRect = target?.getBoundingClientRect();
+      // On phones the inline nav is hidden (the menu sheet replaces it): nothing to perch on.
+      if (!nav || !targetRect || targetRect.width === 0) {
         setPos(null);
         return;
       }
       const navRect = nav.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
       setPos({
         x: targetRect.left - navRect.left + targetRect.width / 2,
         y: targetRect.top - navRect.top,

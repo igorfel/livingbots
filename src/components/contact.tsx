@@ -18,17 +18,17 @@ export function Contact() {
 
       <EmailCta label={t("emailCta")} email={contactEmail} />
 
-      <h3 className="mt-14 font-display text-lg font-semibold text-fg">
+      <h3 className="mt-10 font-display text-lg font-semibold text-fg sm:mt-14">
         {t("linksHeading")}
       </h3>
-      <ul className="mt-4 flex flex-wrap gap-6 text-sm">
+      <ul className="mt-2 flex flex-wrap gap-x-6 text-sm sm:mt-4">
         {contactLinks.map((link) => (
           <li key={link.id}>
             <a
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-fg-muted underline-offset-4 hover:text-fg hover:underline"
+              className="inline-flex min-h-11 items-center text-fg-muted underline-offset-4 hover:text-fg hover:underline active:text-fg"
             >
               {t(`links.${link.id}`)}
             </a>

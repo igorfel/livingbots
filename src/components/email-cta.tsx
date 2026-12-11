@@ -23,14 +23,14 @@ export function EmailCta({ label, email }: EmailCtaProps) {
   }
 
   return (
-    <span className="relative mt-8 inline-block">
+    <span className="relative mt-6 block sm:mt-8 sm:inline-block">
       <a
         href={mailto}
         onClick={handleClick}
-        className="inline-flex items-center gap-2 rounded-full bg-foreman px-6 py-3 font-medium text-ink transition-opacity hover:opacity-90"
+        className="flex min-h-12 flex-wrap items-center justify-center gap-x-2 rounded-full bg-foreman px-6 py-2 font-medium text-ink transition-opacity hover:opacity-90 active:opacity-80 sm:inline-flex sm:justify-start"
       >
         {label}
-        <span className="font-mono text-sm">{email}</span>
+        <span className="font-mono text-sm [overflow-wrap:anywhere]">{email}</span>
       </a>
       {flying && (
         <span
