@@ -14,7 +14,10 @@
     "about": "About",
     "contact": "Contact",
     "languageToggle": "Language",
-    "external": "opens in a new tab"
+    "external": "opens in a new tab",
+    "play": "Play",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
   },
   "Hero": {
     "eyebrow": "Now in development",

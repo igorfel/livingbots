@@ -247,7 +247,7 @@ export function GameArcade() {
       <ul
         ref={gridRef}
         id="games-grid"
-        className="mt-12 grid gap-4 [overflow-anchor:none] sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-8 grid gap-4 [overflow-anchor:none] sm:mt-12 sm:grid-cols-2 lg:grid-cols-4"
       >
         {visible.map((game, index) => {
           const isActive = active?.id === game.id;
@@ -277,7 +277,7 @@ export function GameArcade() {
                     if (el) previews.current.set(game.id, el);
                     else previews.current.delete(game.id);
                   }}
-                  className="relative aspect-4/3 overflow-hidden rounded-xl bg-ink/60"
+                  className="relative aspect-video overflow-hidden rounded-xl bg-ink/60 sm:aspect-4/3"
                 >
                   <GameGlyph gameId={game.id} />
                   <button
@@ -291,7 +291,7 @@ export function GameArcade() {
                     className="group absolute inset-0 flex items-end justify-start p-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-worker"
                   >
                     <span
-                      className={`rounded-full border px-3 py-1.5 font-mono text-xs transition-colors ${
+                      className={`rounded-full border px-3.5 py-2 font-mono text-xs transition-colors group-active:border-worker group-active:bg-ink ${
                         isActive
                           ? "border-worker bg-worker/15 text-worker"
                           : "border-worker/40 bg-ink/80 text-worker group-hover:border-worker group-hover:bg-ink"
@@ -302,7 +302,7 @@ export function GameArcade() {
                   </button>
                 </div>
                 <div className="flex flex-col items-start gap-2">
-                  <span className="rounded-full border border-worker/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-worker">
+                  <span className="rounded-full border border-worker/30 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-worker">
                     {t(`items.${game.id}.status`)}
                   </span>
                   <h3 className="font-display text-lg font-semibold text-fg">{game.name}</h3>
@@ -317,12 +317,12 @@ export function GameArcade() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex flex-wrap gap-5 pt-1 text-sm">
+                <div className="mt-auto flex flex-wrap gap-x-6 text-sm">
                   <a
                     href={game.playHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-worker underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1 font-medium text-worker underline-offset-4 hover:underline active:underline"
                   >
                     {t("playLabel")} <ExternalArrow />
                   </a>
@@ -331,7 +331,7 @@ export function GameArcade() {
                       href={game.itchHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-fg-muted underline-offset-4 hover:text-fg hover:underline"
+                      className="inline-flex min-h-11 items-center gap-1 text-fg-muted underline-offset-4 hover:text-fg hover:underline active:text-fg"
                     >
                       {t("itchLabel")} <ExternalArrow />
                     </a>
@@ -350,7 +350,7 @@ export function GameArcade() {
             aria-expanded={expanded}
             aria-controls="games-grid"
             onClick={toggleExpanded}
-            className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 font-mono text-xs text-fg-muted transition-colors hover:border-worker/60 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-worker"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-hairline px-6 font-mono text-xs text-fg-muted transition-colors active:border-worker/60 active:text-fg hover:border-worker/60 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-worker"
           >
             {expanded ? t("showFewer") : t("showAll", { count: games.length })}
             <svg

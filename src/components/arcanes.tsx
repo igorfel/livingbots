@@ -21,12 +21,12 @@ export function Arcanes() {
       className="relative overflow-hidden bg-gradient-to-b from-ink via-night to-night"
     >
       {/* Overview: pitch + fact sheet */}
-      <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <div>
           <SectionHeading label={t("label")} tone="arcane">
             {t("heading")}
           </SectionHeading>
-          <p className="mt-6 text-pretty text-lg leading-relaxed text-fg">
+          <p className="mt-5 text-pretty text-lg leading-relaxed text-fg sm:mt-6">
             {t("lead")}
           </p>
           <p className="mt-4 text-pretty leading-relaxed text-fg-muted">
@@ -34,7 +34,7 @@ export function Arcanes() {
           </p>
         </div>
 
-        <aside className="arcane-frame self-start rounded-xl bg-ink/60 p-6 sm:p-7">
+        <aside className="arcane-frame self-start rounded-xl bg-ink/60 p-5 sm:p-7">
           <div className="flex items-center gap-4 border-b border-arcane/15 pb-5">
             <Image
               src={arcanes.icon}
@@ -49,18 +49,18 @@ export function Arcanes() {
           </div>
           <dl className="mt-5 grid gap-4">
             {arcanesFacts.map((fact) => (
-              <div key={fact} className="grid grid-cols-[7rem_1fr] gap-3 text-sm">
+              <div key={fact} className="grid grid-cols-[6rem_1fr] gap-3 text-sm sm:grid-cols-[7rem_1fr]">
                 <dt className="font-mono text-xs uppercase tracking-wider text-fg-muted">
                   {t(`facts.${fact}.label`)}
                 </dt>
                 <dd className="text-fg">{t(`facts.${fact}.value`)}</dd>
               </div>
             ))}
-            <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-arcane/15 pt-4 text-sm">
+            <div className="grid grid-cols-[6rem_1fr] items-center gap-3 border-t border-arcane/15 pt-3 text-sm sm:grid-cols-[7rem_1fr]">
               <dt className="font-mono text-xs uppercase tracking-wider text-fg-muted">
                 {t("pressKit")}
               </dt>
-              <dd className="flex flex-wrap gap-x-4 gap-y-1">
+              <dd className="flex flex-wrap gap-x-5">
                 {arcanesPressKits.map((kit) => (
                   <a
                     key={kit.lang}
@@ -68,7 +68,7 @@ export function Arcanes() {
                     hrefLang={kit.lang}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-arcane underline-offset-4 transition-colors hover:text-fg hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1 text-arcane underline-offset-4 transition-colors hover:text-fg hover:underline active:text-fg"
                   >
                     {kit.label} <ExternalArrow />
                   </a>
@@ -80,11 +80,13 @@ export function Arcanes() {
       </div>
 
       {/* Pillars: each claim paired with the screenshot that shows it */}
-      <ol className="mt-24 flex flex-col gap-20 sm:gap-28">
+      {/* Phones: a swipeable rail with the next card peeking in, instead of three
+          full-screen stacks. md+: the alternating image/text rows. */}
+      <ol className="-mx-6 mt-14 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:mt-24 md:flex-col md:gap-20 md:overflow-visible md:px-0 md:pb-0 lg:gap-28">
         {arcanesPillars.map((pillar, i) => (
           <li
             key={pillar.id}
-            className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+            className="grid w-[86%] shrink-0 snap-start content-start gap-5 md:w-auto md:items-center md:gap-8 lg:grid-cols-12 lg:gap-12"
           >
             <div
               className={`overflow-hidden rounded-xl arcane-frame lg:col-span-7 ${
@@ -106,10 +108,10 @@ export function Arcanes() {
                 </span>
                 {t(`pillars.${pillar.id}.kicker`)}
               </p>
-              <h3 className="mt-3 text-balance font-display text-3xl font-semibold tracking-tight text-fg">
+              <h3 className="mt-2 text-balance font-display text-2xl font-semibold tracking-tight text-fg sm:mt-3 sm:text-3xl">
                 {t(`pillars.${pillar.id}.title`)}
               </h3>
-              <p className="mt-4 text-pretty leading-relaxed text-fg-muted">
+              <p className="mt-3 text-pretty text-[0.9375rem] leading-relaxed text-fg-muted sm:mt-4 sm:text-base">
                 {t(`pillars.${pillar.id}.desc`)}
               </p>
             </div>
@@ -118,15 +120,15 @@ export function Arcanes() {
       </ol>
 
       {/* Everything else in the demo */}
-      <div className="mt-28">
+      <div className="mt-16 md:mt-28">
         <h3 className="font-pixel text-sm uppercase tracking-[0.2em] text-arcane">
           {t("extrasHeading")}
         </h3>
-        <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-5 grid gap-x-10 gap-y-3 sm:mt-6 sm:grid-cols-2 sm:gap-y-4 lg:grid-cols-3">
           {arcanesExtras.map((extra) => (
             <li
               key={extra}
-              className="flex gap-3 border-t border-arcane/10 pt-4 text-sm leading-relaxed text-fg/85"
+              className="flex gap-3 border-t border-arcane/10 pt-3 text-sm leading-relaxed text-fg/85 sm:pt-4"
             >
               <span aria-hidden="true" className="mt-0.5 text-xs text-arcane">
                 ◆
@@ -138,8 +140,8 @@ export function Arcanes() {
       </div>
 
       {/* Gallery */}
-      <div className="mt-28">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mt-16 md:mt-28">
+        <div className="mb-6 sm:mb-8 flex flex-wrap items-end justify-between gap-4">
           <h3 className="font-display text-3xl font-semibold tracking-tight text-fg">
             {t("galleryHeading")}
           </h3>

@@ -14,7 +14,10 @@
     "about": "Sobre",
     "contact": "Contato",
     "languageToggle": "Idioma",
-    "external": "abre em nova aba"
+    "external": "abre em nova aba",
+    "play": "Jogar",
+    "menu": "Menu",
+    "closeMenu": "Fechar menu"
   },
   "Hero": {
     "eyebrow": "Em desenvolvimento",

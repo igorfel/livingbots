@@ -36,6 +36,19 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  /* iOS rotates without inflating text. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Touch polish: no 300ms double-tap-zoom wait, and a quiet tap flash —
+   pressed states are drawn by the controls themselves. */
+a,
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {

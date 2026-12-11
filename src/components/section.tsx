@@ -14,7 +14,7 @@ export function Section({
     <section
       id={id}
       data-nav-section={navSection}
-      className={`scroll-mt-20 px-6 py-20 sm:py-28 ${className ?? ""}`}
+      className={`scroll-mt-16 px-6 py-14 sm:scroll-mt-20 sm:py-28 ${className ?? ""}`}
     >
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
@@ -47,7 +47,7 @@ export function SectionHeading({
       >
         {label}
       </p>
-      <Tag className="max-w-3xl text-balance font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+      <Tag className="max-w-3xl text-balance font-display text-[2rem] font-semibold leading-[1.1] tracking-tight text-fg sm:text-5xl sm:leading-tight">
         {children}
       </Tag>
     </div>

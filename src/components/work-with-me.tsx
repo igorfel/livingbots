@@ -14,11 +14,11 @@ export function WorkWithMe() {
       <SectionHeading label={t("label")}>{t("heading")}</SectionHeading>
       <p className="mt-4 max-w-2xl text-pretty text-fg-muted">{t("intro")}</p>
 
-      <ul className="mt-12 grid gap-5 md:grid-cols-3">
+      <ul className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-3">
         {offers.map((offer, i) => (
           <li
             key={offer}
-            className={`flex flex-col rounded-2xl border bg-panel p-6 ${
+            className={`flex flex-col rounded-2xl border bg-panel p-5 sm:p-6 ${
               i === 2 ? "border-foreman/40" : "border-hairline"
             }`}
           >
@@ -32,7 +32,7 @@ export function WorkWithMe() {
         ))}
       </ul>
 
-      <h3 className="mt-20 font-mono text-xs uppercase tracking-[0.2em] text-worker">
+      <h3 className="mt-14 font-mono text-xs uppercase tracking-[0.2em] text-worker sm:mt-20">
         {t("stepsHeading")}
       </h3>
       <ol className="mt-6 grid gap-x-8 gap-y-10 md:grid-cols-3">
@@ -53,7 +53,7 @@ export function WorkWithMe() {
 
       <Link
         href={{ pathname: "/about", hash: "contact" }}
-        className="mt-12 inline-flex rounded-full bg-foreman px-6 py-3 font-medium text-ink transition-opacity hover:opacity-90"
+        className="mt-10 flex min-h-12 items-center justify-center rounded-full bg-foreman px-6 font-medium text-ink transition-opacity hover:opacity-90 active:opacity-80 sm:mt-12 sm:inline-flex"
       >
         {tContact("emailCta")} →
       </Link>

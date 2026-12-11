@@ -12,7 +12,7 @@ export function Games() {
 
       <GameArcade />
 
-      <p className="mt-10 text-sm text-fg-muted">{t("closingLine")}</p>
+      <p className="mt-8 text-sm text-fg-muted sm:mt-10">{t("closingLine")}</p>
     </Section>
   );
 }

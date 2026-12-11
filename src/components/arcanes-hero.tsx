@@ -25,7 +25,7 @@ export function ArcanesHero() {
     <section
       id="top"
       data-nav-section="arcanes"
-      className="relative isolate flex min-h-[calc(100svh-7rem)] items-end overflow-hidden sm:min-h-[calc(100svh-4.5rem)]"
+      className="relative isolate flex min-h-[calc(100svh-3.5rem)] items-end overflow-hidden md:min-h-[calc(100svh-4.5rem)]"
     >
       <Image
         src={arcanes.heroArt}
@@ -64,7 +64,7 @@ export function ArcanesHero() {
         ))}
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-6 pb-14 pt-40 sm:pb-24">
+      <div className="mx-auto w-full max-w-6xl px-6 pb-10 pt-28 sm:pb-24 sm:pt-40">
         <div className="max-w-xl">
           <div className="flex flex-wrap items-center gap-3">
             <p className="font-pixel text-sm uppercase tracking-[0.2em] text-parchment/80">
@@ -86,16 +86,16 @@ export function ArcanesHero() {
             />
           </h1>
 
-          <p className="mt-6 text-pretty text-lg leading-relaxed text-fg/90 sm:text-xl">
+          <p className="mt-5 text-pretty text-lg leading-relaxed text-fg/90 sm:mt-6 sm:text-xl">
             {t("tagline")}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href={arcanes.playHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-arcane inline-flex items-center gap-2 rounded-md px-6 py-3.5 font-pixel text-lg font-bold uppercase tracking-wide"
+              className="btn-arcane mr-1 inline-flex min-h-14 items-center justify-center gap-2 rounded-md px-6 font-pixel text-lg font-bold uppercase tracking-wide sm:mr-0 sm:min-h-0 sm:justify-start sm:py-3.5"
             >
               ▶ {t("ctaPlay")}
             </a>
@@ -103,13 +103,13 @@ export function ArcanesHero() {
               href={arcanes.itchHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-fg/25 bg-ink/50 px-5 py-3.5 font-medium text-fg backdrop-blur transition-colors hover:border-arcane hover:text-arcane"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-fg/25 bg-ink/50 px-5 font-medium text-fg backdrop-blur transition-colors hover:border-arcane hover:text-arcane active:border-arcane active:text-arcane sm:min-h-0 sm:justify-start sm:py-3.5"
             >
               {t("ctaItch")} <ExternalArrow />
             </a>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-fg-muted">
+          <ul className="mt-6 grid gap-y-1.5 font-mono text-xs text-fg-muted sm:mt-8 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
             {platforms.map((p) => (
               <li key={p} className="flex items-center gap-2">
                 <span aria-hidden="true" className="text-arcane">

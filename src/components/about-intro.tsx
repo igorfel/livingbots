@@ -11,12 +11,12 @@ export function AboutIntro() {
 
   return (
     <Section id="about" navSection="about">
-      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
         <div>
           <SectionHeading label={t("label")} as="h1">
             {t("heading")}
           </SectionHeading>
-          <p className="mt-6 text-pretty text-xl leading-relaxed text-fg">
+          <p className="mt-5 text-pretty text-lg leading-relaxed text-fg sm:mt-6 sm:text-xl">
             {t("lead")}
           </p>
           <p className="mt-5 text-pretty leading-relaxed text-fg-muted">{t("p1")}</p>
@@ -25,7 +25,7 @@ export function AboutIntro() {
 
         <div className="flex flex-col gap-6">
           {/* The studio mascot, big and crisp. */}
-          <div className="relative flex items-center justify-center py-6" aria-hidden="true">
+          <div className="relative flex items-center justify-center py-2 sm:py-6" aria-hidden="true">
             <div className="absolute h-48 w-48 rounded-full bg-worker/15 blur-3xl" />
             <Image
               src={brand.botHead}
@@ -55,7 +55,7 @@ export function AboutIntro() {
         </div>
       </div>
 
-      <h2 className="mt-24 font-mono text-xs uppercase tracking-[0.2em] text-worker">
+      <h2 className="mt-16 font-mono text-xs uppercase tracking-[0.2em] text-worker sm:mt-24">
         {t("skillsHeading")}
       </h2>
       <ul className="mt-6 grid gap-x-8 gap-y-10 md:grid-cols-3">

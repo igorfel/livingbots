@@ -17,7 +17,7 @@ interface GameStageProps {
 }
 
 const buttonClass =
-  "inline-flex items-center gap-2 rounded-full border border-hairline bg-ink/60 px-3 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:border-worker/60 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-worker";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-hairline bg-ink/60 px-3 font-mono text-xs sm:min-h-0 sm:min-w-0 sm:py-1.5 text-fg-muted transition-colors hover:border-worker/60 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-worker";
 
 /**
  * Section-wide player: toolbar plus a live iframe of the deployed game, with
